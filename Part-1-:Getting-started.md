@@ -20,3 +20,6 @@ MongoDB’s flexibility and query power.
 ## CHAPTER 1: A database for
 the modern web
 
+#### 1.2MongoDB’s key features
+
+- A database is defined in large part by its data model. 
