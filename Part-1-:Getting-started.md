@@ -45,3 +45,11 @@ code, and not the database, enforces the data’s structure. This can speed up i
 application development when the schema is changing frequently. Second, and more
 significantly, a schemaless model allows you to represent data with truly variable prop
 erties
+
+#### 1.2.2Ad hoc queries
+
+- To say that a system supports ad hoc queries is to say that it’s not necessary to define in
+advance what sorts of queries the system will accept. Relational databases have this
+property; they will faithfully execute any well-formed SQL query with any number of
+conditions. Ad hoc queries are easy to take for granted if the only databases you’ve ever used have been relational. But not all databases support dynamic queries.The equivalent query in MongoDB is specified using a document as a matcher. The
+special $gt key indicates the greater-than condition.
