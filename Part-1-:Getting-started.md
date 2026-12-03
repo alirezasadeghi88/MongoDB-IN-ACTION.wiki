@@ -34,4 +34,14 @@ data into multiple tables likes this is known as normalization. A normalized dat
 among other things, ensures that each unit of data is represented in one place only. What’s important to note here is that a document
 oriented data model naturally represents data in an aggregate form, allowing you to
 work with an object holistically: all the data representing a post, from comments to
-tags, can be fitted into a single database object.
+tags, can be fitted into a single database object.ments need not conform to a prespecified schema. With a relational database, you
+store rows in a table. Each table has a strictly defined schema specifying which col
+umns and types are permitted. If any row in a table needs an extra field, you have to
+alter the table explicitly. MongoDB groups documents into collections, containers
+that don’t impose any sort of schema. In theory, each document in a collection can
+have a completely different structure; in practice, a collection’s documents will be rel
+atively uniform. But this lack of imposed schema confers some advantages. First, your application
+code, and not the database, enforces the data’s structure. This can speed up initial
+application development when the schema is changing frequently. Second, and more
+significantly, a schemaless model allows you to represent data with truly variable prop
+erties
