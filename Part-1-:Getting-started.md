@@ -23,3 +23,7 @@ the modern web
 ### 1.2MongoDB’s key features
 
 - A database is defined in large part by its data model. 
+
+#### The document data model
+
+- MongoDB’s data model is document-oriented. 
