@@ -24,6 +24,14 @@ the modern web
 
 - A database is defined in large part by its data model. 
 
-#### The document data model
+#### 1.2.1The document data model
 
-- MongoDB’s data model is document-oriented. 
+- MongoDB’s data model is document-oriented. a document is essentially a set of property names and
+their values. The values can be simple data types, such as strings, numbers, and dates.
+But these values can also be arrays and even other documents C. These latter con
+structs permit documents to represent a variety of rich data structures.The technique of separating an object’s
+data into multiple tables likes this is known as normalization. A normalized data set,
+among other things, ensures that each unit of data is represented in one place only. What’s important to note here is that a document
+oriented data model naturally represents data in an aggregate form, allowing you to
+work with an object holistically: all the data representing a post, from comments to
+tags, can be fitted into a single database object.
