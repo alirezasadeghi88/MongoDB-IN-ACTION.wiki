@@ -53,3 +53,34 @@ advance what sorts of queries the system will accept. Relational databases have 
 property; they will faithfully execute any well-formed SQL query with any number of
 conditions. Ad hoc queries are easy to take for granted if the only databases you’ve ever used have been relational. But not all databases support dynamic queries.The equivalent query in MongoDB is specified using a document as a matcher. The
 special $gt key indicates the greater-than condition.
+
+###1.2.3 Secondary indexes
+
+Secondary indexes in MongoDB are implemented as B-trees. B-tree indexes, also
+the default for most relational databases, are optimized for a variety of queries, includ
+ing range scans and queries with sort clauses. By permitting multiple secondary
+indexes, MongoDB allows users to optimize for a wide variety of queries.
+ With MongoDB, you can create up to 64 indexes per collection. The kinds of
+indexes supported include all the ones you’d find in an RDMBS; ascending, descend
+ing, unique, compound-key, and even geospatial
+indexes are supported. 
+
+<img width="140" height="117" alt="image" src="https://github.com/user-attachments/assets/b0eccf6a-efd8-415a-ad80-1ca7f84d50f7" />
+
+###1.2.4 Replication 
+
+- MongoDB provides database replication via a topology
+known as a replica set. Replica sets distribute data across
+machines for redundancy and automate failover in the
+event of server and network outages. Additionally, repli
+cation is used to scale database reads.  
+Replica sets consist of exactly one primary node and
+one or more secondary nodes. Like the master-slave
+replication that you may be familiar with from other
+databases, a replica set’s primary node can accept both
+reads and writes, but the secondary nodes are read-only.
+What makes replica sets unique is their support for
+automated failover: if the primary node fails, the cluster
+will pick a secondary node and automatically promote it
+to primary. When the former primary comes back
+online, it’ll do so as a secondary
