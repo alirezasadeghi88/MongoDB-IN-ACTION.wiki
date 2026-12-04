@@ -84,3 +84,19 @@ automated failover: if the primary node fails, the cluster
 will pick a secondary node and automatically promote it
 to primary. When the former primary comes back
 online, it’ll do so as a secondary
+
+#### 1.2.5 Speed and durability
+
+-  In MongoDB’s case, users control the speed and durability trade-off by choosing
+write semantics and deciding whether to enable journaling. All writes, by default, are
+fire-and-forget, which means that these writes are sent across a TCP socket without
+requiring a database response. If users want a response, they can issue a write using a
+special safe mode provided by all drivers. This forces a response, ensuring that the write
+has been received by the server with no errors. Safe mode is configurable; it can also
+be used to block until a write has been replicated to some number of servers. For
+high-volume, low-value data (like clickstreams and logs), fire-and-forget-style writes
+can be ideal. For important data, a safe-mode setting is preferable. 
+ In MongoDB v2.0, journaling is enabled by default. With journaling, every write is
+committed to an append-only log. If the server is ever shut down uncleanly (say, in a
+power outage), the journal will be used to ensure that MongoDB’s data files are restored
+to a consistent state when you restart the server. This is the safest way to run MongoDB.
