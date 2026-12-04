@@ -56,7 +56,7 @@ special $gt key indicates the greater-than condition.
 
 #### 1.2.3 Secondary indexes
 
-Secondary indexes in MongoDB are implemented as B-trees. B-tree indexes, also
+- Secondary indexes in MongoDB are implemented as B-trees. B-tree indexes, also
 the default for most relational databases, are optimized for a variety of queries, includ
 ing range scans and queries with sort clauses. By permitting multiple secondary
 indexes, MongoDB allows users to optimize for a wide variety of queries.
