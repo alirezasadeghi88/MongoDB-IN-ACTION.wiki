@@ -100,3 +100,7 @@ can be ideal. For important data, a safe-mode setting is preferable.
 committed to an append-only log. If the server is ever shut down uncleanly (say, in a
 power outage), the journal will be used to ensure that MongoDB’s data files are restored
 to a consistent state when you restart the server. This is the safest way to run MongoDB.
+
+---
+
+### 1.3 MongoDB’s core server and tools
