@@ -104,3 +104,36 @@ to a consistent state when you restart the server. This is the safest way to run
 ---
 
 ### 1.3 MongoDB’s core server and tools
+
+#### Database drivers
+
+- If the notion of a database driver conjures up nightmares of low-level device hacking,
+don’t fret. The MongoDB drivers are easy to use. Every effort has been made to pro
+vide an API that matches the idioms of the given language while also maintaining rela
+tively uniform interfaces across languages. For instance, all of the drivers implement
+similar methods for saving a document to a collection, but the representation of the
+document itself will usually be whatever is most natural to each language. In Ruby,
+that means using a Ruby hash. In Python, a dictionary is appropriate. And in Java,
+which lacks any analogous language primitive, you represent documents using a spe
+cial document builder class that implements LinkedHashMap.
+
+#### Command-line tools
+
+- MongoDB is bundled with several command-line utilities:
+ mongodump and mongorestore—Standard utilities for backing up and restoring
+a database. mongodump saves the database’s data in its native BSON format and
+thus is best used for backups only; this tool has the advantage of being usable
+for hot backups which can easily be restored with mongorestore.
+ mongoexport and mongoimport—These utilities export and import JSON, CSV,
+and TSV data; this is useful if you need your data in widely supported formats.
+mongoimport can also be good for initial imports of large data sets, although
+you should note in passing that before importing, it’s often desirable to adjust
+the data model to take best advantage of MongoDB. In those cases, it’s easier to
+import the data through one of the drivers using a custom script.
+ mongosniff—A wire-sniffing tool for viewing operations sent to the database.
+Essentially translates the BSON going over the wire to human-readable shell
+statements.
+ mongostat—Similar to iostat; constantly polls MongoDB and the system to
+provide helpful stats, including the number of operations per second (inserts,
+queries, updates, deletes, and so on.), the amount of virtual memory allocated,
+and the number of connections to the server.
