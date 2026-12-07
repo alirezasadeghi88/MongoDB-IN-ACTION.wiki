@@ -137,3 +137,29 @@ statements.
 provide helpful stats, including the number of operations per second (inserts,
 queries, updates, deletes, and so on.), the amount of virtual memory allocated,
 and the number of connections to the server.
+
+---
+
+### 1.4Why MongoDB?
+
+- According to its creators, MongoDB has been
+designed to combine the best features of key-value stores and relational databases.
+Key-value stores, because of their simplicity, are extremely fast and relatively easy to
+scale. Relational databases are more difficult to scale, at least horizontally, but admit a
+rich data model and a powerful query language. If MongoDB represents a mean
+between these two designs, then the reality is a database that scales easily, stores rich
+data structures, and provides sophisticated query mechanisms.
+
+#### 1.4.MongoDB versus other databases
+
+- The number of available databases has exploded, and weighing one against another
+can be difficult. Fortunately, most of these databases fall under one of a few catego
+ries. In the sections that follow, I describe simple and sophisticated key-value stores,
+relational databases, and document databases, and show how these compare and con
+trast with MongoDB.
+
+##### SIMPLE KEY-VALUE STORES
+
+Simple key-value stores do what their name implies: they index values
+ based on a sup
+plied key. A common use case is caching.
