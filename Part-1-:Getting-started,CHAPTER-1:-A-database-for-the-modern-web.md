@@ -162,4 +162,26 @@ trast with MongoDB.
 
 Simple key-value stores do what their name implies: they index values
  based on a sup
-plied key. A common use case is caching.
+plied key. A common use case is caching. The best-known simple key-value store is memcached (pronounced mem-cash-dee).
+Memcached stores its data in memory only, so it trades persistence for speed.memcached nodes running across multiple servers can act as a single data
+store, eliminating the complexity of maintaining cache state across machines.
+
+##### SOPHISTICATED KEY-VALUE STORES
+
+- 
+It’s possible to refine the simple key-value model to handle complicated read/write
+schemes or to provide a richer data model. In these cases, we end up with what we’ll
+term a sophisticated key-value store. One example is Amazon’s Dynamo, described in a
+widely studied white paper entitled Dynamo: Amazon’s Highly Available Key-value Store.
+The aim of Dynamo is to be a database robust enough to continue functioning in the
+face of network failures, data center outages, and other similar disruptions. This
+requires that the system can always be read from and written to, which essentially
+requires that data be automatically replicated across multiple nodes. If a node fails, a
+user of the system, perhaps in this case a customer with an Amazon shopping cart,
+won’t experience any interruptions in service. Dynamo provides ways of resolving the
+inevitable conflicts that arise when a system allows the same data to be written to mul
+tiple nodes. At the same time, Dynamo is easily scaled. Because it’s masterless—all
+nodes are equal—it’s easy to understand the system as a whole, and nodes can be
+added easily. Although Dynamo is a proprietary system, the ideas used to build it have
+inspired many systems falling under the NoSQL umbrella, including Cassandra, Proj
+ect Voldemort, and Riak.
