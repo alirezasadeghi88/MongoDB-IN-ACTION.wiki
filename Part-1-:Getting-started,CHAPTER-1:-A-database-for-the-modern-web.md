@@ -185,3 +185,32 @@ nodes are equal—it’s easy to understand the system as a whole, and nodes can
 added easily. Although Dynamo is a proprietary system, the ideas used to build it have
 inspired many systems falling under the NoSQL umbrella, including Cassandra, Proj
 ect Voldemort, and Riak.
+
+##### RELATIONAL DATABASES
+
+- Much has already been said of relational databases in this introduction, so in the inter
+est of brevity, I need only discuss what RDBMSs have with common with MongoDB and
+where they diverge. MongoDB and MySQL10 are both capable of representing a rich
+data model, although where MySQL uses fixed-schema tables, MongoDB has schema
+free documents. MySQL and MongoDB both support B-tree indexes, and those accus
+tomed to working with indexes in MySQL can expect similar behavior in MongoDB.
+MySQL supports both joins and transactions, so if you must use SQL or if you require
+transactions, then you’ll need to use MySQL or another RDBMS. That said,
+MongoDB’s document model is often rich enough to represent objects without
+requiring joins. And its updates can be applied atomically to individual documents,
+providing a subset of what’s possible with traditional transactions. Both MongoDB and
+MySQL support replication. As for scalability, MongoDB has been designed to scale
+horizontally, with sharding and failover handled automatically. Any sharding on
+MySQL has to be managed manually, and given the complexity involved, it’s more
+common to see a vertically scaled MySQL system.
+
+##### DOCUMENT DATABASES
+
+- Few databases identify themselves as document databases. As of this writing, the only
+well-known document database apart from MongoDB is Apache’s CouchDB.
+CouchDB’s document model is similar, although data is stored in plain text as JSON,
+whereas MongoDB uses the BSON binary format. Like MongoDB, CouchDB supports
+secondary indexes; the difference is that the indexes in CouchDB are defined by writ
+ing map-reduce functions, which is more involved than the declarative syntax used by
+MySQL and MongoDB. They also scale differently. CouchDB doesn’t partition data
+across machines; rather, each CouchDB node is a complete replica of every other.
