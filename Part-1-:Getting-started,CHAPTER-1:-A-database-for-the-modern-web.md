@@ -214,3 +214,38 @@ secondary indexes; the difference is that the indexes in CouchDB are defined by 
 ing map-reduce functions, which is more involved than the declarative syntax used by
 MySQL and MongoDB. They also scale differently. CouchDB doesn’t partition data
 across machines; rather, each CouchDB node is a complete replica of every other.
+
+#### 1.4.2
+
+- Use cases and production deployments
+Let’s be honest. You’re not going to choose a database solely on the basis of its fea
+tures. You need to know that real businesses are using it successfully. Here I provide
+a few broadly defined use cases for MongoDB and give some examples of its use in
+production.
+
+##### WEB APPLICATIONS
+
+- MongoDB is well suited as a primary data store for web applications. Even a simple
+web application will require numerous data models for managing users, sessions, app
+specific data, uploads, and permissions, to say nothing of the overarching domain.
+Just as this aligns well with the tabular approach provided by relational databases, so
+too does it benefit from MongoDB’s collection and document model. And because
+documents can represent rich data structures, the number of collections needed will
+usually be less than the number of tables required to model the same data using a
+fully normalized relational model. In addition, dynamic queries and secondary
+indexes allow for the easy implementation of most queries familiar to SQL developers.
+Finally, as a web application grows, MongoDB provides a clear path for scale.
+
+##### AGILE DEVELOPMENT
+
+- Regardless of what you may think about the agile development movement, it’s hard to
+deny the desirability of building an application quickly. A number of development
+teams, including those from Shutterfly and The New York Times, have chosen
+MongoDB in part because they can develop applications much more quickly on it than
+on relational databases. One obvious reason for this is that MongoDB has no fixed
+schema, so all the time spent committing, communicating, and applying schema
+changes is saved.
+ In addition, less time need be spent shoehorning the relational representation of
+data into an object-oriented data model or dealing with the vagaries, and optimizing
+the SQL produced by, an ORM. Thus, MongoDB often complements projects with
+shorter development cycles and agile, mid-sized teams.
