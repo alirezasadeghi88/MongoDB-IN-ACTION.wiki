@@ -249,3 +249,27 @@ changes is saved.
 data into an object-oriented data model or dealing with the vagaries, and optimizing
 the SQL produced by, an ORM. Thus, MongoDB often complements projects with
 shorter development cycles and agile, mid-sized teams.
+
+##### ANALYTICS AND LOGGING
+
+- I alluded earlier to the idea that MongoDB works well for analytics and logging, and
+the number of application using MongoDB for these is growing fast. Often, a well
+established company will begin its forays into the MongoDB world with special apps
+dedicated to analytics. Some of these companies include GitHub, Disqus, Justin.tv,
+and Gilt Groupe, among others.
+ MongoDB’s relevance to analytics derives from its speed and from two key features:
+targeted atomic updates and capped collections. Atomic updates let clients efficiently
+increment counters and push values onto arrays. Capped collections, often useful for
+logging, feature fixed allocation, which lets them age out automatically. Storing
+logging data in a database, as compared with the file system, provides easier organiza
+tion and much greater query power. Now, instead of using grep or a custom log search
+utility, users can employ the MongoDB query language they know and love to examine
+log output.
+
+##### CACHING
+
+- 
+A data model that allows for a more holistic representation of objects, combined with
+faster average query speeds, frequently allows MongoDB to be run in place of the more
+traditional MySQL/memcached duo. For example, TBE, mentioned earlier, has been
+able to dispense with memcached, serving page requests directly from MongoDB.
