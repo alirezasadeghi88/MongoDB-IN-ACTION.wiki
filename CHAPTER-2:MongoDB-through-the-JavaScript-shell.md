@@ -20,3 +20,20 @@ following walkthrough as a practical introduction to MongoDB.
 represents documents, and you’ll learn how to insert these documents into a MongoDB
 collection. To verify these inserts, you’ll practice querying the collection. Then it’s on
 to updates. Finally, you’ll learn how to clear and drop collections.
+
+## REST
+
+- REpresentational State Transfer (REST) is an architectural style inspired by the Web.
+There are many principles and constraints behind the REST style, but we are going to
+focus on those that really help us when we face integration challenges in a microservi
+ces world, and when we’re looking for an alternative style to RPC for our service
+interfaces.
+Most important is the concept of resources. You can think of a resource as a thing
+that the service itself knows about, like a Customer. The server creates different repre
+sentations of this Customer on request. How a resource is shown externally iscompletely decoupled from how it is stored internally. A client might ask for a JSON
+representation of a Customer, for example, even if it is stored in a completely different
+format. Once a client has a representation of this Customer, it can then make requests
+to change it, and the server may or may not comply with them.
+There are many different styles of REST, and I touch only briefly on them here. I
+strongly recommend you take a look at the Richardson Maturity Model, where the
+different styles of REST are compared.
